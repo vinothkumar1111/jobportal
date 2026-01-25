@@ -7,3 +7,20 @@ class RegisterSerializer(serializers.ModelSerializer):
     class Meta:
         model=User
         fields=["username","email","password"]
+
+
+class jobSerializer(serializers.ModelSerializer):
+    created_by=serializers.StringRelatedField()  # created_by default saved id so we convert from id to string
+    
+    class Meta:
+        model=Job
+        fields="__all__"
+
+
+
+
+class ApplicationSerializer(serializers.ModelSerializer):
+    
+    class Meta:
+        model=Application
+        fields="__all__"
